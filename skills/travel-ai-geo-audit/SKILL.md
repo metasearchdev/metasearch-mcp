@@ -1,9 +1,10 @@
 ---
 name: travel-ai-geo-audit
 description: Run a complete Travel AI Search (GEO/AEO) and agentic discovery audit for hotel, OTA, airline or travel-tech websites using metasearch.com.tr MCP tools, separating core AI Search Readiness from Agentic Bonus signals and producing copy-paste remediations.
-version: 1.0.0
 license: MIT
-author: metasearch.com.tr
+metadata:
+  author: metasearch.com.tr
+  version: "1.0.0"
 ---
 
 # Travel AI & GEO/AEO Audit Skill
@@ -13,8 +14,8 @@ Use this workflow whenever a user asks to audit a hotel, OTA, airline, tour oper
 ## Rules
 
 1. **Always separate the two scores (v2.0 Dual-Score model):**
-   - **AI Search Readiness (0–100 main score)** covers the 4 core axes: AI Crawler & WAF Access (30%), Travel Structured Data (30%), SSR & HTML Readability (20%) and Technical AEO & Trust (20%).
-   - **Agentic Readiness (0–100 bonus score)** has 0% weight in the main score and tracks emerging signals (`/llms.txt`, `sitemap.xml`, `/.well-known/mcp/server-card.json`, `Accept: text/markdown`). Never penalize a hotel's main score for lacking `/llms.txt`.
+   - **AI Search Readiness (0-100 main score)** covers the 4 core axes: AI Crawler & WAF Access (30%), Travel Structured Data (30%), SSR & HTML Readability (20%) and Technical AEO & Trust (20%).
+   - **Agentic Readiness (0-100 bonus score)** has 0% weight in the main score and tracks emerging signals (`/llms.txt`, `sitemap.xml`, `/.well-known/mcp/server-card.json`, `Accept: text/markdown`). Never penalize a hotel's main score for lacking `/llms.txt`.
 2. **Distinguish live AI search bots from training crawlers:**
    - Blocking `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot` or `Claude-SearchBot` hurts live AI citation visibility.
    - Blocking training-only bots (`GPTBot`, `ClaudeBot`, `Google-Extended`) is neutral and should be reported as an intentional policy choice, not an error.
