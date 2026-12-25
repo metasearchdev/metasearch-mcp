@@ -1,23 +1,25 @@
 # metasearch MCP
 
-[![Validate MCP metadata](https://github.com/metasearchcomtr/metasearch-mcp/actions/workflows/validate.yml/badge.svg)](https://github.com/metasearchcomtr/metasearch-mcp/actions/workflows/validate.yml)
+[![Validate MCP metadata](https://github.com/metasearchdev/metasearch-mcp/actions/workflows/validate.yml/badge.svg)](https://github.com/metasearchdev/metasearch-mcp/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[![MetaSearch MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/tr.com.metasearch/metasearch-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/tr.com.metasearch/metasearch-mcp)
+[![MetaSearch MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/dev.metasearch/metasearch-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/dev.metasearch/metasearch-mcp)
 
 Remote Model Context Protocol (MCP) server for **hotel and travel feed validation, normalization, platform requirement comparison, 25-signal Travel AI Search (GEO/AEO) readiness audits, and travel-distribution docs/glossary lookup**.
 
-Operated by [metasearch.com.tr](https://metasearch.com.tr) and published under the domain-owned MCP Registry identity:
+Operated by [metasearch.dev](https://metasearch.dev) (English) and [metasearch.com.tr](https://metasearch.com.tr) (Turkish), published under the domain-owned MCP Registry identity:
 
 ```text
-tr.com.metasearch/metasearch-mcp
+dev.metasearch/metasearch-mcp
 ```
 
-Remote endpoint:
+Canonical remote endpoint:
 
 ```text
-https://metasearch.com.tr/mcp
+https://mcp.metasearch.dev/mcp
 ```
+
+> **Backward compatibility:** The legacy endpoint `https://metasearch.com.tr/mcp` (and legacy registry ID `tr.com.metasearch/metasearch-mcp`) remains active as a zero-break alias for existing clients while migrating to `https://mcp.metasearch.dev/mcp`.
 
 > The server is independent and is not an official certification service for Google, Wego, trivago, Meta, or Criteo.
 
@@ -53,7 +55,7 @@ Published-contract validation and readiness checks are deliberately kept separat
 ### Claude Code
 
 ```bash
-claude mcp add --transport http metasearch https://metasearch.com.tr/mcp
+claude mcp add --transport http metasearch https://mcp.metasearch.dev/mcp
 claude mcp list
 ```
 
@@ -65,7 +67,7 @@ Add to `.cursor/mcp.json`:
 {
   "mcpServers": {
     "metasearch": {
-      "url": "https://metasearch.com.tr/mcp"
+      "url": "https://mcp.metasearch.dev/mcp"
     }
   }
 }
@@ -80,7 +82,7 @@ Add to `.vscode/mcp.json`:
   "servers": {
     "metasearch": {
       "type": "http",
-      "url": "https://metasearch.com.tr/mcp"
+      "url": "https://mcp.metasearch.dev/mcp"
     }
   }
 }
@@ -111,10 +113,10 @@ Additional setup examples live under [`examples/`](examples/).
 | `generate_llms_txt` | Generate `/llms.txt` (emerging proposal) & `robots.txt` AI crawler templates |
 | `audit_travel_ai_readiness` | Audit a travel/hotel URL or HTML snapshot across 25 GEO/AEO signals (v2.0 dual score) |
 | `get_glossary_term` | Look up a travel metasearch & distribution glossary term |
-| `search_docs` | Search metasearch.com.tr guides, platform profiles and runbooks |
-| `get_article` | Retrieve full Markdown content of a metasearch.com.tr page |
+| `search_docs` | Search metasearch.dev / metasearch.com.tr guides, platform profiles and runbooks |
+| `get_article` | Retrieve full Markdown content of a metasearch.dev / metasearch.com.tr page |
 
-Also exposes **2 interactive MCP Apps UI cards** (`ui://metasearch/ai-readiness-card.html`, `ui://metasearch/feed-audit-card.html`), the **`travel-ai-geo-audit` Skill** (both via MCP `skills/list` / `skill://travel-ai-geo-audit/SKILL.md` and installable via `npx skills add metasearchcomtr/metasearch-mcp`), **5 MCP Prompts** (`audit_hotel_feed`, `audit_travel_ai_site`, `migrate_meta_2027_feed`, `select_turkish_hotel_channels`, `debug_metasearch_price_mismatch`), sample feed resources `metasearch://examples/{target}`, and the article resource template `metasearch://article/{locale}/{+path}`.
+Also exposes **2 interactive MCP Apps UI cards** (`ui://metasearch/ai-readiness-card.html`, `ui://metasearch/feed-audit-card.html`), the **`travel-ai-geo-audit` Skill** (both via MCP `skills/list` / `skill://travel-ai-geo-audit/SKILL.md` and installable via `npx skills add metasearchdev/metasearch-mcp`), **5 MCP Prompts** (`audit_hotel_feed`, `audit_travel_ai_site`, `migrate_meta_2027_feed`, `select_turkish_hotel_channels`, `debug_metasearch_price_mismatch`), sample feed resources `metasearch://examples/{target}`, and the article resource template `metasearch://article/{locale}/{+path}`.
 
 ### Claude Plugin & Skills
 
@@ -122,7 +124,7 @@ This repository ships ready-to-use Claude Plugin & Marketplace manifests (`.clau
 
 ```bash
 # Install skill via skills CLI
-npx skills add metasearchcomtr/metasearch-mcp
+npx skills add metasearchdev/metasearch-mcp
 ```
 
 See [docs/tools.md](docs/tools.md) for payload limits, schemas and output shapes, and [docs/client-setup.md](docs/client-setup.md) for Claude Desktop (`mcp-remote`), Windsurf, ChatGPT Connectors and `curl`.
@@ -134,7 +136,7 @@ Examples include:
 - "Validate this hotel CSV for Google Hotel Center."
 - "Compare this feed against Wego and trivago requirements."
 - "Run `audit_travel_ai_readiness` on `https://example-hotel.com` and list top AI crawler and JSON-LD fixes."
-- "Search metasearch.com.tr docs for trivago FastConnect and summarize the required fields."
+- "Search metasearch.dev docs for trivago FastConnect and summarize the required fields."
 
 See [examples/prompts.md](examples/prompts.md).
 
@@ -142,7 +144,7 @@ See [examples/prompts.md](examples/prompts.md).
 
 The validation workflow is designed not to persist submitted feed payloads. Operational telemetry records tool name and explicit target only; it does not intentionally record feed contents.
 
-Do not send credentials or secrets as feed content. See [docs/privacy-and-security.md](docs/privacy-and-security.md), [Privacy Policy](https://metasearch.com.tr/en/privacy), [Terms of Service](https://metasearch.com.tr/en/terms) and [SECURITY.md](SECURITY.md).
+Do not send credentials or secrets as feed content. See [docs/privacy-and-security.md](docs/privacy-and-security.md), [Privacy Policy](https://metasearch.dev/privacy), [Terms of Service](https://metasearch.dev/terms) and [SECURITY.md](SECURITY.md).
 
 ## Registry and discovery
 
@@ -151,10 +153,10 @@ The canonical registry descriptor is [`server.json`](server.json).
 Registry identity:
 
 ```text
-tr.com.metasearch/metasearch-mcp
+dev.metasearch/metasearch-mcp
 ```
 
-The namespace is authenticated using ownership of `metasearch.com.tr`.
+The namespace is authenticated using DNS ownership of `metasearch.dev`.
 
 ## Companion CLIs and Node.js SDKs
 
@@ -169,16 +171,17 @@ npx @metasearch/ai-readiness https://example-hotel.com --min-score 75
 ```
 
 Sources:
-- [metasearchcomtr/feed-validator](https://github.com/metasearchcomtr/feed-validator) ([npm](https://www.npmjs.com/package/@metasearch/feed-validator))
-- [metasearchcomtr/ai-readiness](https://github.com/metasearchcomtr/ai-readiness) ([npm](https://www.npmjs.com/package/@metasearch/ai-readiness))
+- [metasearchdev/feed-validator](https://github.com/metasearchdev/feed-validator) ([npm](https://www.npmjs.com/package/@metasearch/feed-validator))
+- [metasearchdev/ai-readiness](https://github.com/metasearchdev/ai-readiness) ([npm](https://www.npmjs.com/package/@metasearch/ai-readiness))
 
 ## Documentation
 
-- [MCP documentation](https://metasearch.com.tr/en/mcp)
-- [Hotel Feed Validator](https://metasearch.com.tr/en/tools/hotel-feed-validator)
-- [Travel AI Readiness Checker](https://metasearch.com.tr/en/tools/travel-ai-readiness-checker)
-- [Hotel feed requirements comparison](https://metasearch.com.tr/en/compare/hotel-feed-requirements)
-- [Validate hotel feeds with MCP](https://metasearch.com.tr/en/resources/validate-hotel-feeds-with-mcp)
+- [MCP documentation](https://metasearch.dev/mcp)
+- [Hotel Feed Validator](https://metasearch.dev/tools/hotel-feed-validator)
+- [Travel AI Readiness Checker](https://metasearch.dev/tools/travel-ai-readiness-checker)
+- [Hotel feed requirements comparison](https://metasearch.dev/compare/hotel-feed-requirements)
+- [Validate hotel feeds with MCP](https://metasearch.dev/resources/validate-hotel-feeds-with-mcp)
+- [Turkish portal (metasearch.com.tr)](https://metasearch.com.tr/mcp)
 - [Client setup](docs/client-setup.md)
 - [Troubleshooting](docs/troubleshooting.md)
 - [Changelog](CHANGELOG.md)

@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "metasearch": {
-      "serverUrl": "https://metasearch.com.tr/mcp"
+      "serverUrl": "https://mcp.metasearch.dev/mcp"
     }
   }
 }

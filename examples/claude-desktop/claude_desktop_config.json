@@ -2,7 +2,7 @@
   "mcpServers": {
     "metasearch": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://metasearch.com.tr/mcp"]
+      "args": ["-y", "mcp-remote", "https://mcp.metasearch.dev/mcp"]
     }
   }
 }

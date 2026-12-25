@@ -9,7 +9,7 @@ Do not send API keys, passwords, payment data, secrets, access tokens, or unrela
 - **Operational telemetry:** Hosted tool-call telemetry records only allowlisted MCP tool names and explicit validation targets (`google_hotel_center`, `wego`, `trivago`, `meta_catalog`, `criteo`, `hotel_master_data`). It does not intentionally log feed payloads, scanned HTML bodies, or arbitrary tool arguments.
 - **IP-based rate limiting:** Client IP addresses (`cf-connecting-ip`) are processed transiently at the Cloudflare edge by rate-limiting bindings (`MCP_RATE_LIMITER` and `MCP_LIVE_SCAN_RATE_LIMITER`) to enforce per-minute abuse limits.
 - **Cloudflare Workers Logs:** Cloudflare Workers observability logs request metadata and structured telemetry events under Cloudflare's default Workers Logs retention window (up to 7 days on standard observability settings) for reliability and abuse diagnostics.
-- **Site privacy policy & terms:** For full details on `metasearch.com.tr` data handling and usage rules, see [Privacy Policy](https://metasearch.com.tr/en/privacy) and [Terms of Service](https://metasearch.com.tr/en/terms).
+- **Site privacy policy & terms:** For full details on `metasearch.dev` and `metasearch.com.tr` data handling and usage rules, see [Privacy Policy](https://metasearch.dev/privacy) and [Terms of Service](https://metasearch.dev/terms).
 
 ## Limits and SSRF safeguards
 
@@ -18,4 +18,4 @@ Do not send API keys, passwords, payment data, secrets, access tokens, or unrela
 - `audit_travel_ai_readiness` accepts either a public HTTP/HTTPS `url` or an offline `html` snapshot (capped at `180 KB`). Live URL scans enforce DNS-level SSRF protection (blocking localhost, RFC1918 private networks, CGNAT, link-local / cloud metadata addresses, IPv6 private/documentation/SIIT/NAT64/Teredo/IPv4-mapped/IPv4-compatible ranges), manual redirect caps (max 3 hops), streaming byte caps, and a **20-second total deadline** across all hops.
 - Live URL scans (`validate_feed_url` and `audit_travel_ai_readiness` with `url` and no inline `html`) cannot be batched (`> 1` live scan per JSON-RPC batch is rejected) and use a dedicated strict per-minute rate limit (`15/min`).
 - **DNS rebinding caveat:** Pre-fetch DoH validation does not pin the resolved socket IP (`check-then-use`). Production relies on Cloudflare Workers egress isolation from private networks as a defense-in-depth platform control; self-hosted deployments should also enforce egress firewall rules.
-- Documentation and glossary tools (`get_glossary_term`, `search_docs`, `get_article`) read only published public assets from `metasearch.com.tr`.
+- Documentation and glossary tools (`get_glossary_term`, `search_docs`, `get_article`) read only published public assets from `metasearch.dev` (EN) and `metasearch.com.tr` (TR).

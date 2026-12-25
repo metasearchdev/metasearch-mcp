@@ -43,16 +43,16 @@ jobs:
           node -e "
             const fs = require('fs');
             const server = JSON.parse(fs.readFileSync('server.json', 'utf8'));
-            if (server.name !== 'tr.com.metasearch/metasearch-mcp') process.exit(1);
+            if (server.name !== 'dev.metasearch/metasearch-mcp') process.exit(1);
             if (!server.description || server.description.length > 100) process.exit(1);
-            if (!server.remotes?.some(r => r.url === 'https://metasearch.com.tr/mcp')) process.exit(1);
+            if (!server.remotes?.some(r => r.url === 'https://mcp.metasearch.dev/mcp')) process.exit(1);
             const glama = JSON.parse(fs.readFileSync('glama.json', 'utf8'));
             if (!Array.isArray(glama.maintainers) || !glama.maintainers.length) process.exit(1);
             const plugin = JSON.parse(fs.readFileSync('.claude-plugin/plugin.json', 'utf8'));
             const mkt = JSON.parse(fs.readFileSync('.claude-plugin/marketplace.json', 'utf8'));
             const mcpJson = JSON.parse(fs.readFileSync('.mcp.json', 'utf8'));
             if (plugin.version !== server.version || mkt.metadata.version !== server.version) process.exit(1);
-            if (mcpJson.mcpServers?.metasearch?.url !== 'https://metasearch.com.tr/mcp') process.exit(1);
+            if (mcpJson.mcpServers?.metasearch?.url !== 'https://mcp.metasearch.dev/mcp') process.exit(1);
             const skill = fs.readFileSync('skills/travel-ai-geo-audit/SKILL.md', 'utf8');
             if (!skill.includes('name: travel-ai-geo-audit')) process.exit(1);
           "

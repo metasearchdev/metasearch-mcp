@@ -27,5 +27,5 @@ Run audit_travel_ai_readiness on https://example-hotel.com and summarize the blo
 ## Research integration docs & glossary
 
 ```text
-Search metasearch.com.tr docs for "trivago FastConnect" and fetch the full integration guide.
+Search metasearch.dev docs for "trivago FastConnect" and fetch the full integration guide.
 ```

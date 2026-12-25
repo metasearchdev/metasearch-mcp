@@ -81,10 +81,10 @@ Generate a domain- and vertical-tailored `/llms.txt` (emerging community proposa
 Look up a travel metasearch/distribution term (`ARI`, `CPC`, `Rate Parity`, `NDC`, `Idempotency Key`, etc.) with definition, canonical URL, `mainArticle` and `relatedTerms`.
 
 ### `search_docs`
-Search metasearch.com.tr guides, platform profiles, integrations, architecture playbooks, runbooks, tools and glossary entries by keyword, `locale` (`en`/`tr`), `type` and `limit` (`1–20`).
+Search `metasearch.dev` (EN) and `metasearch.com.tr` (TR) guides, platform profiles, integrations, architecture playbooks, runbooks, tools and glossary entries by keyword, `locale` (`en`/`tr`), `type` and `limit` (`1–20`).
 
 ### `get_article`
-Retrieve Markdown content and frontmatter metadata for a localized path (e.g. `/en/metasearch/hotels/google-hotels`). Supports `offset` (default `0`) and `maxChars` (`500–24,000`, default `16,000`), returning `nextOffset` and `hasMore` when an article spans multiple pages.
+Retrieve Markdown content and frontmatter metadata for a clean route path and locale (e.g. `path: "/metasearch/hotels/google-hotels"`, `locale: "en"`; legacy `/en/...` and `/tr/...` prefixes are still accepted). Supports `offset` (default `0`) and `maxChars` (`500–24,000`, default `16,000`), returning `nextOffset` and `hasMore` when an article spans multiple pages.
 
 ## MCP Apps, Skills, Prompts & Resources
 

@@ -1,11 +1,11 @@
 # Troubleshooting
 
-This guide covers connection and validation problems for the public remote MCP server at `https://metasearch.com.tr/mcp`.
+This guide covers connection and validation problems for the public remote MCP server at `https://mcp.metasearch.dev/mcp` (and the legacy alias `https://metasearch.com.tr/mcp`).
 
 ## The client cannot connect
 
 1. Confirm the client supports remote Streamable HTTP MCP servers.
-2. Use the exact endpoint `https://metasearch.com.tr/mcp`.
+2. Use the canonical endpoint `https://mcp.metasearch.dev/mcp` (existing clients using `https://metasearch.com.tr/mcp` continue to work via a zero-break alias).
 3. Do not add an API key or OAuth configuration: the public endpoint is currently unauthenticated.
 4. Retry with the minimal client configuration from `docs/client-setup.md`.
 5. If the client exposes transport logs, verify that it is attempting Streamable HTTP rather than stdio or legacy SSE.

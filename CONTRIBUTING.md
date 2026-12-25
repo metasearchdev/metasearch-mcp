@@ -4,7 +4,7 @@ Thanks for helping improve the metasearch MCP integration surface.
 
 ## Scope
 
-This repository contains public MCP metadata, client examples, documentation, and registry integration assets. Runtime behavior is documented here but the production service is operated at `https://metasearch.com.tr/mcp`.
+This repository contains public MCP metadata, client examples, documentation, and registry integration assets. Runtime behavior is documented here and the canonical production service is operated at `https://mcp.metasearch.dev/mcp` (with `https://metasearch.com.tr/mcp` maintained as a zero-break legacy alias).
 
 ## Contribution guidelines
 

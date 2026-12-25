@@ -2,7 +2,7 @@
   "servers": {
     "metasearch": {
       "type": "http",
-      "url": "https://metasearch.com.tr/mcp"
+      "url": "https://mcp.metasearch.dev/mcp"
     }
   }
 }

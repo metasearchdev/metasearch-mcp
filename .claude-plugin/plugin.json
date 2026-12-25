@@ -3,11 +3,11 @@
   "version": "1.5.0",
   "description": "Hotel feed validation, Travel AI (GEO/AEO) audits, MCP Apps UI cards, skills and travel docs.",
   "author": {
-    "name": "metasearch.com.tr",
-    "url": "https://metasearch.com.tr"
+    "name": "metasearch.dev",
+    "url": "https://metasearch.dev"
   },
-  "homepage": "https://metasearch.com.tr/en/mcp",
-  "repository": "https://github.com/metasearchcomtr/metasearch-mcp",
+  "homepage": "https://metasearch.dev/mcp",
+  "repository": "https://github.com/metasearchdev/metasearch-mcp",
   "license": "MIT",
   "keywords": [
     "travel",

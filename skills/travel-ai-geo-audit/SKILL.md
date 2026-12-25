@@ -1,9 +1,9 @@
 ---
 name: travel-ai-geo-audit
-description: Run a complete Travel AI Search (GEO/AEO) and agentic discovery audit for hotel, OTA, airline or travel-tech websites using metasearch.com.tr MCP tools, separating core AI Search Readiness from Agentic Bonus signals and producing copy-paste remediations.
+description: Run a complete Travel AI Search (GEO/AEO) and agentic discovery audit for hotel, OTA, airline or travel-tech websites using Metasearch.dev MCP tools, separating core AI Search Readiness from Agentic Bonus signals and producing copy-paste remediations.
 license: MIT
 metadata:
-  author: metasearch.com.tr
+  author: metasearch.dev
   version: "1.0.0"
 ---
 
@@ -40,7 +40,7 @@ Use this workflow whenever a user asks to audit a hotel, OTA, airline, tour oper
    - If JSON-LD is missing or incomplete, call `generate_jsonld` with the site's `url`, `vertical` and `locale`.
    - If `robots.txt` blocks live search bots or `/llms.txt` is requested, call `generate_llms_txt`.
 5. **Ground technical explanations in primary docs:**
-   - When citing distribution or metasearch concepts (e.g., Google Hotel Center, rate parity, MCP, drip pricing), call `search_docs` or `get_article` on `metasearch.com.tr` rather than guessing.
+   - When citing distribution or metasearch concepts (e.g., Google Hotel Center, rate parity, MCP, drip pricing), call `search_docs` or `get_article` on `metasearch.dev` (EN) or `metasearch.com.tr` (TR) rather than guessing.
 6. **Deliver an actionable executive + engineering report:**
    - Lead with both scores (`AI Search Readiness` + `Agentic Bonus`) and pass/warn/fail counts.
    - List Top 5 P0/P1 fixes ordered by score impact.

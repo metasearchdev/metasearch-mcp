@@ -3,7 +3,7 @@
 ## List tools
 
 ```bash
-curl -sS https://metasearch.com.tr/mcp \
+curl -sS https://mcp.metasearch.dev/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
@@ -12,7 +12,7 @@ curl -sS https://metasearch.com.tr/mcp \
 ## Validate a remote feed URL (up to 2 MB)
 
 ```bash
-curl -sS https://metasearch.com.tr/mcp \
+curl -sS https://mcp.metasearch.dev/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{
@@ -22,7 +22,7 @@ curl -sS https://metasearch.com.tr/mcp \
     "params": {
       "name": "validate_feed_url",
       "arguments": {
-        "url": "https://metasearch.com.tr/examples/hotel-feed-sample.csv",
+        "url": "https://metasearch.dev/examples/hotel-feed-sample.csv",
         "target": "google_hotel_center"
       }
     }
@@ -32,7 +32,7 @@ curl -sS https://metasearch.com.tr/mcp \
 ## Audit a travel website for AI Search (GEO/AEO) readiness
 
 ```bash
-curl -sS https://metasearch.com.tr/mcp \
+curl -sS https://mcp.metasearch.dev/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{
@@ -42,7 +42,7 @@ curl -sS https://metasearch.com.tr/mcp \
     "params": {
       "name": "audit_travel_ai_readiness",
       "arguments": {
-        "url": "https://metasearch.com.tr",
+        "url": "https://metasearch.dev",
         "vertical": "travel-tech",
         "locale": "en"
       }

@@ -3,29 +3,31 @@
 All examples connect to the public unauthenticated Streamable HTTP endpoint:
 
 ```text
-https://metasearch.com.tr/mcp
+https://mcp.metasearch.dev/mcp
 ```
+
+*(Existing integrations pointing to `https://metasearch.com.tr/mcp` continue to work via a zero-break legacy alias.)*
 
 ## Claude Code Plugin & Skill
 
 Add the MCP server directly:
 
 ```bash
-claude mcp add --transport http metasearch https://metasearch.com.tr/mcp
+claude mcp add --transport http metasearch https://mcp.metasearch.dev/mcp
 claude mcp list
 ```
 
 Or install the full Claude Code Plugin (MCP server + `travel-ai-geo-audit` skill) from this repository's `.claude-plugin/marketplace.json`:
 
 ```text
-/plugin marketplace add metasearchcomtr/metasearch-mcp
+/plugin marketplace add metasearchdev/metasearch-mcp
 /plugin install metasearch-mcp@metasearch-marketplace
 ```
 
 Or install the `travel-ai-geo-audit` skill standalone via:
 
 ```bash
-npx skills add metasearchcomtr/metasearch-mcp
+npx skills add metasearchdev/metasearch-mcp
 ```
 
 ## Claude Desktop
@@ -35,7 +37,7 @@ npx skills add metasearchcomtr/metasearch-mcp
 In Claude Desktop **Settings → Connectors → Add custom connector**:
 
 - **Name:** `metasearch`
-- **Remote MCP server URL:** `https://metasearch.com.tr/mcp`
+- **Remote MCP server URL:** `https://mcp.metasearch.dev/mcp`
 - **Authentication:** None (public read-only endpoint)
 
 ### Fallback stdio bridge via `mcp-remote`
@@ -47,7 +49,7 @@ For Claude Desktop setups that configure local stdio entries in `claude_desktop_
   "mcpServers": {
     "metasearch": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://metasearch.com.tr/mcp"]
+      "args": ["-y", "mcp-remote", "https://mcp.metasearch.dev/mcp"]
     }
   }
 }
@@ -61,7 +63,7 @@ Project configuration (`.cursor/mcp.json`):
 {
   "mcpServers": {
     "metasearch": {
-      "url": "https://metasearch.com.tr/mcp"
+      "url": "https://mcp.metasearch.dev/mcp"
     }
   }
 }
@@ -75,7 +77,7 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 {
   "mcpServers": {
     "metasearch": {
-      "serverUrl": "https://metasearch.com.tr/mcp"
+      "serverUrl": "https://mcp.metasearch.dev/mcp"
     }
   }
 }
@@ -90,7 +92,7 @@ Workspace configuration (`.vscode/mcp.json`):
   "servers": {
     "metasearch": {
       "type": "http",
-      "url": "https://metasearch.com.tr/mcp"
+      "url": "https://mcp.metasearch.dev/mcp"
     }
   }
 }
@@ -99,17 +101,17 @@ Workspace configuration (`.vscode/mcp.json`):
 ## ChatGPT Apps & Connectors (Remote MCP)
 
 1. Open **Settings → Apps & Connectors → Add custom MCP server** (or Developer Mode MCP connectors).
-2. Set **Server URL** to `https://metasearch.com.tr/mcp`.
+2. Set **Server URL** to `https://mcp.metasearch.dev/mcp`.
 3. Choose **No authentication** (public read-only validation & reference server).
 4. Save and verify that all 21 tools (`validate_feed`, `validate_feed_url`, `audit_travel_ai_readiness`, `search_docs`, etc.) and interactive MCP Apps UI cards appear.
-5. For ChatGPT Apps directory submission on `platform.openai.com`, `https://metasearch.com.tr/.well-known/openai-apps-challenge` serves the verification token when `OPENAI_APPS_CHALLENGE_TOKEN` is configured.
+5. For ChatGPT Apps directory submission on `platform.openai.com`, `https://mcp.metasearch.dev/.well-known/openai-apps-challenge` (and `https://metasearch.dev/.well-known/openai-apps-challenge`) serves the verification token when `OPENAI_APPS_CHALLENGE_TOKEN` is configured.
 
 ## Direct JSON-RPC 2.0 via `curl`
 
 List available tools:
 
 ```bash
-curl -sS https://metasearch.com.tr/mcp \
+curl -sS https://mcp.metasearch.dev/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
@@ -118,7 +120,7 @@ curl -sS https://metasearch.com.tr/mcp \
 Validate a CSV snippet for Google Hotel Center:
 
 ```bash
-curl -sS https://metasearch.com.tr/mcp \
+curl -sS https://mcp.metasearch.dev/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{
